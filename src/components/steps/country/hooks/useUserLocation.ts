@@ -2,9 +2,9 @@
 
 import { IP_LOCATE_URL, USER_COUNTRY } from "@/constants";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
-export function useGeo() {
+export const useUserLocation = () => {
   const [userCountry, setUserCountry] = useLocalStorage(USER_COUNTRY, "");
 
   useEffect(() => {
@@ -27,4 +27,4 @@ export function useGeo() {
   return {
     userCountry,
   };
-}
+};

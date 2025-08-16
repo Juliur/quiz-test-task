@@ -10,12 +10,10 @@ interface IQuizLayout {
 
 export default function QuizLayout({ children }: IQuizLayout) {
   return (
-    <>
-      <ErrorBoundary fallback={<div>Something went wrong</div>}>
-        <QuizProvider quizConfig={quizConfig}>
-          <ProgressBarWrapper>{children}</ProgressBarWrapper>
-        </QuizProvider>
-      </ErrorBoundary>
-    </>
+    <ErrorBoundary fallback={<div>Something went wrong</div>}>
+      <QuizProvider quizConfig={quizConfig}>
+        <ProgressBarWrapper>{children}</ProgressBarWrapper>
+      </QuizProvider>
+    </ErrorBoundary>
   );
 }

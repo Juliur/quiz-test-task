@@ -6,23 +6,32 @@
   max-width: 528px;
   padding: 24px;
   margin: 12px auto;
-  border: 1px solid var(--foreground);
+  border: 1px solid var(--primary-dark);
   border-radius: 16px;
   background-color: var(--background);
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.2s ease;
+  transition: all 0.2s ease-in;
 
   &:hover {
     border-color: var(--primary-blue);
+    background-color: rgba(var(--primary-blue-rgb), 0.02);
+
+    .option__label {
+      color: var(--primary-blue);
+    }
+    .option__circle {
+      border-color: var(--primary-blue);
+    }
   }
 
   &__circle {
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    border: 2px solid var(--foreground);
+    border: 2px solid var(--primary-dark);
     position: relative;
+    transition: all 0.2s ease-in;
 
     &::after {
       content: "";
@@ -40,7 +49,8 @@
 
   &__label {
     font-size: 14px;
-    color: var(--foreground);
+    color: var(--primary-dark);
+    transition: all 0.2s ease-in;
   }
 
   &.selected {

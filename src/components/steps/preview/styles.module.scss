@@ -1,0 +1,12 @@
+.preview {
+  object-fit: cover;
+  border-radius: 24px;
+  filter: drop-shadow(0 16px 16px rgba(0, 0, 0, 0.05));
+
+  &__wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 528px;
+    aspect-ratio: 1 / 1;
+  }
+}

@@ -3,9 +3,12 @@
 import { useQuiz } from "@/context/quizContext";
 import { ProgressBar } from "../progressBar";
 import css from "./styles.module.scss";
+import { Loader } from "../loader";
 
 const ProgressBarWrapper = ({ children }: { children: React.ReactNode }) => {
-  const { progressPercent } = useQuiz();
+  const { progressPercent, currentStep } = useQuiz();
+
+  if (!currentStep) return <Loader />;
 
   return (
     <div className={css["progress-wrapper"]}>

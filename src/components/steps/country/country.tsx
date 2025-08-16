@@ -1,21 +1,19 @@
 "use client";
-import { useGeo } from "./hooks/useGeo";
+import { useUserLocation } from "./hooks/useUserLocation";
 import Loader from "../../common/loader/loader";
 import { AnswerOption } from "../../common/answerOption";
 import { useEffect, useState } from "react";
 import { useQuiz } from "@/context/quizContext";
-import { StepId } from "@/context/types";
 import css from "./styles.module.scss";
 
 const Country = () => {
-  const { userCountry } = useGeo();
-  const { setAnswer, goToNextStep } = useQuiz();
+  const { userCountry } = useUserLocation();
+  const { currentStep, setAnswerAndNext } = useQuiz();
   const [selected, setSelected] = useState<string | null>(null);
 
   useEffect(() => {
-    if (selected !== null) {
-      setAnswer(StepId.COUNTRY, selected);
-      goToNextStep();
+    if (selected !== null && currentStep) {
+      setAnswerAndNext(currentStep.questionId, selected);
     }
   }, [selected]);
 
@@ -24,18 +22,14 @@ const Country = () => {
   return (
     <>
       <h2 className={css.title}>Are you from {userCountry}?</h2>
-      <>
+      {currentStep?.options?.map(({ value, label, dynamicLabel }) => (
         <AnswerOption
-          label={`Yes, I'm from ${userCountry}`}
-          isSelected={selected === "yes"}
-          onSelect={() => setSelected("yes")}
+          key={value}
+          label={dynamicLabel ? `${label} ${userCountry}` : label}
+          isSelected={selected === value}
+          onSelect={() => setSelected(value)}
         />
-        <AnswerOption
-          label="No, I'm from another country"
-          isSelected={selected === "no"}
-          onSelect={() => setSelected("no")}
-        />
-      </>
+      ))}
     </>
   );
 };
