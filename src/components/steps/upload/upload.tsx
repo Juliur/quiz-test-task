@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { useQuiz } from "@/context/quizContext";
+import { useQuiz } from "@/contexts/quizContext/quizContext";
 import DragNDrop from "@/components/common/dragNDrop/dragNDrop";
 import { QuizQuestion } from "@/components/common/question";
 

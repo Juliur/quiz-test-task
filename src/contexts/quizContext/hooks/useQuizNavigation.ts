@@ -5,7 +5,7 @@ import {
   QUIZ_ANSWERS_KEY,
   USER_COUNTRY,
 } from "@/constants";
-import { QuizAnswer, QuizAnswers, QuizStepConfig, StepId } from "../types";
+import { QuizAnswer, QuizAnswers, QuizStepConfig, StepId } from "../../types";
 
 export function useQuizNavigation(quizConfig: QuizStepConfig[]) {
   const router = useRouter();

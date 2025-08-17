@@ -3,8 +3,8 @@
 import Image from "next/image";
 import { QuizQuestion } from "@/components/common/question";
 import css from "./styles.module.scss";
-import { useQuiz } from "@/context/quizContext";
-import { StepId } from "@/context/types";
+import { StepId } from "@/contexts/types";
+import { useQuiz } from "@/contexts/quizContext/quizContext";
 
 const Preview = () => {
   const { answers } = useQuiz();

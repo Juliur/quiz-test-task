@@ -2,27 +2,29 @@
 
 import { IP_LOCATE_URL, USER_COUNTRY } from "@/constants";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 
 export const useUserLocation = () => {
   const [userCountry, setUserCountry] = useLocalStorage(USER_COUNTRY, "");
 
-  useEffect(() => {
-    if (!userCountry) {
-      fetchUserLocation();
-    }
-  }, []);
+  const { data: country, status } = useQuery({
+    queryKey: ["user-country"],
+    queryFn: async () => {
+      const res = await fetch(IP_LOCATE_URL);
+      const data = await res.json();
+      return data.country;
+    },
+    enabled: !userCountry,
+    staleTime: Infinity,
+    retry: false,
+  });
 
-  const fetchUserLocation = async () => {
-    try {
-      const response = await fetch(IP_LOCATE_URL);
-      const data = await response.json();
-      const country = data["country"] as string;
+  useEffect(() => {
+    if (status === "success" && country) {
       setUserCountry(country);
-    } catch (err) {
-      console.error("Geo fetch error:", err);
     }
-  };
+  }, [status, country, setUserCountry]);
 
   return {
     userCountry,

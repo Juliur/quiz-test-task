@@ -44,10 +44,19 @@ const DragNDrop = ({ onImageUploaded }: IDragNDrop) => {
         {inProgress ? (
           <Loader size={24} />
         ) : (
-          <Image src={UploadIcon} alt="upload icon" width={24} height={24} />
+          <Image
+            src={UploadIcon}
+            alt="upload icon"
+            className={css["drag-drop__icon"]}
+            width={24}
+            height={24}
+            priority
+          />
         )}
 
-        <p>Upload an image or drag and drop here</p>
+        <p className={css["drag-drop__title"]}>
+          Upload an image or drag and drop here
+        </p>
         {isError && (
           <p className={css["drag-drop__error"]}>Error, please try again</p>
         )}

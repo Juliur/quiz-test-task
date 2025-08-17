@@ -1,7 +1,7 @@
 "use client";
 import { Loader } from "@/components/common/loader";
 import { CURRENT_QUESTION_ID } from "@/constants";
-import { StepId } from "@/context/types";
+import { StepId } from "@/contexts/types";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";

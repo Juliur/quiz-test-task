@@ -3,7 +3,7 @@ import { useUserLocation } from "./hooks/useUserLocation";
 import Loader from "../../common/loader/loader";
 import { AnswerOption } from "../../common/answerOption";
 import { useEffect, useState } from "react";
-import { useQuiz } from "@/context/quizContext";
+import { useQuiz } from "@/contexts/quizContext/quizContext";
 import css from "./styles.module.scss";
 
 const Country = () => {

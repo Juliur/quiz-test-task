@@ -1,4 +1,4 @@
-import { QuizStepConfig, StepId } from "../types";
+import { QuizStepConfig, StepId } from "../../types";
 
 interface IQuizProgress {
   quizConfig: QuizStepConfig[];

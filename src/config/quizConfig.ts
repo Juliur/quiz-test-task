@@ -5,7 +5,7 @@ import {
   PreviewScreen,
   TheEndScreen,
 } from "@/components/steps";
-import { QuizStepConfig, StepId } from "@/context/types";
+import { QuizStepConfig, StepId } from "@/contexts/types";
 
 export const quizConfig: QuizStepConfig[] = [
   {

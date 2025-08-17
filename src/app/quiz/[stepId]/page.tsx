@@ -1,6 +1,7 @@
 "use client";
 import { quizConfig } from "@/config/quizConfig";
-import { useQuiz } from "@/context/quizContext";
+import { useQuiz } from "@/contexts/quizContext/quizContext";
+import { motion } from "framer-motion";
 import { use, useEffect } from "react";
 
 export default function QuizStepPage({
@@ -22,5 +23,16 @@ export default function QuizStepPage({
   if (!step) return <div>Step not found</div>;
 
   const StepComponent = step.component;
-  return <StepComponent />;
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.9 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{
+        duration: 0.15,
+      }}
+      style={{ width: "100%" }}
+    >
+      <StepComponent />
+    </motion.div>
+  );
 }

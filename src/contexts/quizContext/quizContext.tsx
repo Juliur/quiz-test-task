@@ -1,9 +1,9 @@
 "use client";
 
 import { createContext, useContext } from "react";
-import { IQuizContext, IQuizProvider, QuizStepConfig } from "./types";
-import { useQuizProgress } from "./hooks/useQuizProgress";
 import { useQuizNavigation } from "./hooks/useQuizNavigation";
+import { useQuizProgress } from "./hooks/useQuizProgress";
+import { IQuizContext, IQuizProvider } from "../types";
 
 const QuizContext = createContext<IQuizContext | undefined>(undefined);
 

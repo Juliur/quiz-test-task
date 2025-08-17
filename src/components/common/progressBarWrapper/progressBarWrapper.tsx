@@ -1,6 +1,6 @@
 "use client";
 
-import { useQuiz } from "@/context/quizContext";
+import { useQuiz } from "@/contexts/quizContext/quizContext";
 import { ProgressBar } from "../progressBar";
 import css from "./styles.module.scss";
 import { Loader } from "../loader";

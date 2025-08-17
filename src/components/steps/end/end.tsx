@@ -1,6 +1,6 @@
 "use client";
 import { QuizQuestion } from "@/components/common/question";
-import { useQuiz } from "@/context/quizContext";
+import { useQuiz } from "@/contexts/quizContext/quizContext";
 
 const TheEnd = () => {
   const { setAnswerAndNext: setAnswer } = useQuiz();

@@ -22,13 +22,29 @@
     border-color: var(--error);
   }
 
+  &__title {
+    font-size: 18px;
+  }
+
   &__additional {
+    font-size: 14px;
     color: var(--text-secondary);
     margin-top: 8px;
+    text-align: center;
+  }
+
+  &__icon {
+    margin-bottom: 16px;
   }
 
   &__error {
     color: var(--error);
     padding-top: 8px;
+  }
+}
+
+@media (max-width: 767px) {
+  .drag-drop__title {
+    font-size: 16px;
   }
 }

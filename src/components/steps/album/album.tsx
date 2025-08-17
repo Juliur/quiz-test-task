@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import css from "./styles.module.scss";
 import { AnswerOption } from "@/components/common/answerOption";
-import { useQuiz } from "@/context/quizContext";
+import { useQuiz } from "@/contexts/quizContext/quizContext";
 import { Loader } from "@/components/common/loader";
 
 const Album = () => {
