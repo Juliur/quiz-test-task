@@ -76,4 +76,5 @@ const DragNDrop = memo(({ onImageUploaded }: IDragNDrop) => {
   );
 });
 
+DragNDrop.displayName = "DragNDrop";
 export default DragNDrop;
