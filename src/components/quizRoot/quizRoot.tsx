@@ -7,7 +7,7 @@ const QuizRoot = () => {
   const router = useRouter();
 
   useEffect(() => {
-    router.push("/quiz/");
+    router.push("/quiz");
   }, [router]);
 
   return null;

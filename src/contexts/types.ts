@@ -14,7 +14,7 @@ export type QuizStepConfig = {
   questionId: StepId;
   component: React.ComponentType;
   options?: QuizOption[];
-  next?: StepId | ConditionalStepId;
+  next?: Record<string, StepId>;
   isFinal?: boolean;
 };
 
@@ -22,10 +22,7 @@ export interface QuizOption {
   value: string;
   label: string;
   dynamicLabel?: boolean;
-  isDefault?: boolean; // mark answer for the default branch
 }
-
-type ConditionalStepId = Record<string, StepId>;
 
 export type QuizAnswers = Partial<Record<StepId, unknown>>;
 

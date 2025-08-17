@@ -1,31 +1,32 @@
 "use client";
-import { useEffect, useState } from "react";
-import css from "./styles.module.scss";
+import { useState } from "react";
 import { AnswerOption } from "@/components/common/answerOption";
 import { useQuiz } from "@/contexts/quizContext/quizContext";
 import { Loader } from "@/components/common/loader";
+import Question from "@/components/common/question/question";
 
 const Album = () => {
   const { setAnswerAndNext, currentStep } = useQuiz();
   const [selected, setSelected] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (selected !== null && currentStep) {
-      setAnswerAndNext(currentStep.questionId, selected);
+  const handleSelect = (value: string) => {
+    setSelected(value);
+    if (currentStep) {
+      setAnswerAndNext(currentStep.questionId, value);
     }
-  }, [selected]);
+  };
 
   if (!currentStep) return <Loader />;
 
   return (
     <>
-      <h2 className={css.title}>Ready to create your first photo album?</h2>
+      <Question text="Ready to create your first photo album?" />
       {currentStep?.options?.map(({ value, label }) => (
         <AnswerOption
           key={value}
           label={label}
           isSelected={selected === value}
-          onSelect={() => setSelected(value)}
+          onSelect={() => handleSelect(value)}
         />
       ))}
     </>

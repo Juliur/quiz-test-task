@@ -15,7 +15,7 @@ export default function QuizStepPage({
   const { setCurrentStepId } = useQuiz();
 
   useEffect(() => {
-    if (!step) return;
+    if (!step?.questionId) return;
 
     setCurrentStepId(step?.questionId);
   }, [step?.questionId, setCurrentStepId]);
@@ -30,7 +30,13 @@ export default function QuizStepPage({
       transition={{
         duration: 0.15,
       }}
-      style={{ width: "100%" }}
+      style={{
+        width: "100%",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
     >
       <StepComponent />
     </motion.div>

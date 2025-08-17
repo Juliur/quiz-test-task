@@ -24,7 +24,7 @@ const QuizPage = () => {
 
     router.push(`/quiz/${step}`);
     setHasLoaded(true);
-  }, [router]);
+  }, [router, storedStep]);
 
   if (!hasLoaded) return <Loader />;
 

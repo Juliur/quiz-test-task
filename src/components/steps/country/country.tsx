@@ -2,32 +2,33 @@
 import { useUserLocation } from "./hooks/useUserLocation";
 import Loader from "../../common/loader/loader";
 import { AnswerOption } from "../../common/answerOption";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useQuiz } from "@/contexts/quizContext/quizContext";
-import css from "./styles.module.scss";
+import Question from "@/components/common/question/question";
 
 const Country = () => {
   const { userCountry } = useUserLocation();
   const { currentStep, setAnswerAndNext } = useQuiz();
   const [selected, setSelected] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (selected !== null && currentStep) {
-      setAnswerAndNext(currentStep.questionId, selected);
+  const handleSelect = (value: string) => {
+    setSelected(value);
+    if (currentStep) {
+      setAnswerAndNext(currentStep.questionId, value);
     }
-  }, [selected]);
-
+  };
+  console.log(userCountry);
   if (!userCountry) return <Loader />;
 
   return (
     <>
-      <h2 className={css.title}>Are you from {userCountry}?</h2>
+      <Question text={`Are you from ${userCountry}?`} />
       {currentStep?.options?.map(({ value, label, dynamicLabel }) => (
         <AnswerOption
           key={value}
           label={dynamicLabel ? `${label} ${userCountry}` : label}
           isSelected={selected === value}
-          onSelect={() => setSelected(value)}
+          onSelect={() => handleSelect(value)}
         />
       ))}
     </>

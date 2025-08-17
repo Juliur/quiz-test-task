@@ -2,14 +2,13 @@
   &__wrapper {
     max-width: 528px;
     width: 100%;
-    margin: 24px auto 0;
   }
 
   &__label {
     text-align: center;
     font-size: 14px;
     color: var(--primary-dark);
-    margin-bottom: 4px;
+    margin-bottom: 16px;
   }
 
   &__bar {
@@ -22,7 +21,6 @@
   &__progress {
     height: 100%;
     background-color: var(--primary-blue);
-    transition: width 0.3s ease-in 0.3s;
   }
 }
 

@@ -15,26 +15,25 @@ export const quizConfig: QuizStepConfig[] = [
       { value: "yes", label: "Yes, I'm from", dynamicLabel: true },
       { value: "no", label: "No, I'm from another country" },
     ],
-    next: StepId.ALBUM,
+    next: { default: StepId.ALBUM },
   },
   {
     questionId: StepId.ALBUM,
     component: QuestionAlbum,
     options: [
-      { value: "yes", label: "Yes, let’s begin", isDefault: true },
+      { value: "yes", label: "Yes, let’s begin" },
       { value: "no", label: "No, not interested yet" },
     ],
-    next: { yes: StepId.UPLOAD, no: StepId.END },
+    next: { default: StepId.UPLOAD, yes: StepId.UPLOAD, no: StepId.END },
   },
   {
     questionId: StepId.END,
     component: TheEndScreen,
-    isFinal: true,
   },
   {
     questionId: StepId.UPLOAD,
     component: UploadScreen,
-    next: StepId.PREVIEW,
+    next: { default: StepId.PREVIEW },
   },
   {
     questionId: StepId.PREVIEW,

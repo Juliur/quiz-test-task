@@ -37,16 +37,14 @@ export function useQuizNavigation(quizConfig: QuizStepConfig[]) {
 
     const answer = answers[currentStep.questionId];
 
-    let nextPageId: StepId | undefined;
+    let nextPageId;
     const next = currentStep.next;
-    if (typeof next === "string") {
-      nextPageId = next;
-    } else if (typeof next === "object" && answer != null) {
-      nextPageId = next[answer as keyof typeof next];
+
+    if (answer != null && next) {
+      nextPageId = next[answer as keyof typeof next] || next.default;
     }
 
     if (nextPageId) {
-      console.log(nextPageId);
       setTimeout(() => router.push(`/quiz/${nextPageId}`), 800); // small delay simulation
     }
   };

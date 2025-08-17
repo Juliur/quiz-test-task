@@ -4,6 +4,7 @@ import { QuizProvider } from "@/contexts/quizContext/quizContext";
 import { quizConfig } from "@/config/quizConfig";
 import { ProgressBarWrapper } from "@/components/common/progressBarWrapper";
 import { QueryContext } from "@/contexts/queryContext/queryContext";
+import { ErrorFallback } from "@/components/common/errorFallback/errorFallback";
 
 interface IQuizLayout {
   children: ReactNode;
@@ -11,7 +12,7 @@ interface IQuizLayout {
 
 export default function QuizLayout({ children }: IQuizLayout) {
   return (
-    <ErrorBoundary fallback={<div>Something went wrong</div>}>
+    <ErrorBoundary fallback={<ErrorFallback />}>
       <QueryContext>
         <QuizProvider quizConfig={quizConfig}>
           <ProgressBarWrapper>{children}</ProgressBarWrapper>

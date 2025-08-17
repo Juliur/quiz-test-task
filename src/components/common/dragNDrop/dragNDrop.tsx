@@ -1,4 +1,4 @@
-import React, { useEffect, useState, DragEvent, ChangeEvent } from "react";
+import React, { memo, useCallback, useEffect } from "react";
 import UploadIcon from "../../../../public/icons/upload.svg";
 import css from "./style.module.scss";
 import Image from "next/image";
@@ -10,7 +10,7 @@ interface IDragNDrop {
   onImageUploaded: (img: File) => void;
 }
 
-const DragNDrop = ({ onImageUploaded }: IDragNDrop) => {
+const DragNDrop = memo(({ onImageUploaded }: IDragNDrop) => {
   const {
     image,
     inProgress,
@@ -41,18 +41,19 @@ const DragNDrop = ({ onImageUploaded }: IDragNDrop) => {
           [css["error"]]: isError,
         })}
       >
-        {inProgress ? (
-          <Loader size={24} />
-        ) : (
-          <Image
-            src={UploadIcon}
-            alt="upload icon"
-            className={css["drag-drop__icon"]}
-            width={24}
-            height={24}
-            priority
-          />
-        )}
+        <div className={css["drag-drop__icon"]}>
+          {inProgress ? (
+            <Loader size={24} />
+          ) : (
+            <Image
+              src={UploadIcon}
+              alt="upload icon"
+              width={24}
+              height={24}
+              priority
+            />
+          )}
+        </div>
 
         <p className={css["drag-drop__title"]}>
           Upload an image or drag and drop here
@@ -73,6 +74,6 @@ const DragNDrop = ({ onImageUploaded }: IDragNDrop) => {
       <p className={css["drag-drop__additional"]}>PNG or JPG, 10mb max</p>
     </>
   );
-};
+});
 
 export default DragNDrop;
