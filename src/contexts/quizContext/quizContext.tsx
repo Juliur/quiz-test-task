@@ -14,7 +14,6 @@ export function QuizProvider({ children, quizConfig }: IQuizProvider) {
     setCurrentStepId,
     currentStep,
     setAnswerAndNext,
-    resetQuiz,
   } = useQuizNavigation(quizConfig);
 
   const { progressPercent } = useQuizProgress(
@@ -33,7 +32,6 @@ export function QuizProvider({ children, quizConfig }: IQuizProvider) {
         currentStepId,
         setCurrentStepId,
         progressPercent,
-        resetQuiz,
       }}
     >
       {children}

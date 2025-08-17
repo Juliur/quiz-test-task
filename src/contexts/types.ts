@@ -37,8 +37,6 @@ export interface IQuizContext {
   setCurrentStepId: (id: StepId) => void;
 
   progressPercent: number;
-
-  resetQuiz: () => void;
 }
 
 export interface IQuizProvider {

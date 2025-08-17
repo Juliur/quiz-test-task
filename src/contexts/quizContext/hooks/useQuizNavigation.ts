@@ -1,10 +1,6 @@
 import { useRouter } from "next/navigation";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
-import {
-  CURRENT_QUESTION_ID,
-  QUIZ_ANSWERS_KEY,
-  USER_COUNTRY,
-} from "@/constants";
+import { CURRENT_QUESTION_ID, QUIZ_ANSWERS_KEY } from "@/constants";
 import { QuizAnswer, QuizAnswers, QuizStepConfig, StepId } from "../../types";
 
 export function useQuizNavigation(quizConfig: QuizStepConfig[]) {
@@ -49,12 +45,6 @@ export function useQuizNavigation(quizConfig: QuizStepConfig[]) {
     }
   };
 
-  const resetQuiz = () => {
-    setAnswers({});
-    setCurrentStepId(quizConfig[0]?.questionId || "");
-    localStorage.removeItem(USER_COUNTRY);
-  };
-
   return {
     answers,
     setAnswers,
@@ -62,6 +52,5 @@ export function useQuizNavigation(quizConfig: QuizStepConfig[]) {
     setCurrentStepId,
     currentStep,
     setAnswerAndNext,
-    resetQuiz,
   };
 }
