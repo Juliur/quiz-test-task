@@ -7,7 +7,7 @@ import { useQuiz } from "@/contexts/quizContext/quizContext";
 import Question from "@/components/common/question/question";
 
 const Country = () => {
-  const { userCountry } = useUserLocation();
+  const { userCountry, ready } = useUserLocation();
   const { currentStep, setAnswerAndNext } = useQuiz();
   const [selected, setSelected] = useState<string | null>(null);
 
@@ -17,8 +17,7 @@ const Country = () => {
       setAnswerAndNext(currentStep.questionId, value);
     }
   };
-  console.log(userCountry);
-  if (!userCountry) return <Loader />;
+  if (!ready) return <Loader />;
 
   return (
     <>
