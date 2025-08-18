@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback } from "react";
 import { useQuiz } from "@/contexts/quizContext/quizContext";
 import DragNDrop from "@/components/common/dragNDrop/dragNDrop";
 import { QuizQuestion } from "@/components/common/question";
@@ -10,7 +10,6 @@ import { QUIZ_INDEXED_DB_NAME, QUIZ_STORE_NAME } from "@/constants";
 
 const Upload = () => {
   const { setAnswerAndNext, currentStep } = useQuiz();
-  const [image, setImage] = useState<File | undefined>(undefined);
   const { setItem, isReady } = useIndexedDB(
     QUIZ_INDEXED_DB_NAME,
     QUIZ_STORE_NAME
@@ -18,7 +17,6 @@ const Upload = () => {
 
   const handleImageUploaded = useCallback(
     async (image: File) => {
-      console.log("handleImageUploaded", isReady, currentStep, image);
       if (!isReady || !currentStep || !image) return;
 
       try {
@@ -30,8 +28,6 @@ const Upload = () => {
       } catch (err) {
         console.error("Error saving image:", err);
       }
-
-      setImage(image);
     },
     [isReady, currentStep]
   );

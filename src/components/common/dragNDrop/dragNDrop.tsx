@@ -1,4 +1,4 @@
-import React, { memo, useCallback, useEffect } from "react";
+import React, { memo, useEffect } from "react";
 import UploadIcon from "../../../../public/icons/upload.svg";
 import css from "./style.module.scss";
 import Image from "next/image";

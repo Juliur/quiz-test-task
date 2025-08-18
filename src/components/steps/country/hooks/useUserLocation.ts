@@ -10,11 +10,7 @@ export const useUserLocation = () => {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
-  const {
-    data: country,
-    status,
-    isFetching,
-  } = useQuery({
+  const { data: country, status } = useQuery({
     queryKey: ["user-country"],
     queryFn: async () => {
       const res = await fetch(IP_LOCATE_URL);

@@ -19,7 +19,6 @@ const Preview = () => {
   const [imageSrc, setImageSrc] = useState<string | null>(null);
 
   useEffect(() => {
-    console.log(isReady);
     if (!isReady) return;
     const loadImage = async () => {
       const key = answers[StepId.UPLOAD] as string;
